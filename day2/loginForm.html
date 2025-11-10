@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign In / Sign Up</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --primary:#2563eb;
+      --muted:#6b7280;
+      --danger:#dc2626;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      color:#0f172a;
+    }
+
+    .container{
+      width:100%;
+      max-width:980px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 10px 30px rgba(15,23,42,0.08);
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      overflow:hidden;
+    }
+
+    /* left panel (info) */
+    .panel{
+      padding:36px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      background:linear-gradient(180deg, rgba(37,99,235,0.08), transparent);
+    }
+    .panel h1{margin:0;font-size:20px}
+    .panel p{margin:0;color:var(--muted);line-height:1.5}
+
+    /* form column */
+    .forms{
+      padding:28px;
+      background:var(--card);
+    }
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      margin-bottom:18px;
+    }
+    .tab{
+      padding:8px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      border:1px solid transparent;
+      background:transparent;
+      color:var(--muted);
+      user-select:none;
+    }
+    .tab.active{
+      background:var(--primary);
+      color:white;
+      border-color: rgba(37,99,235,0.2);
+      box-shadow:0 6px 18px rgba(37,99,235,0.12);
+    }
+
+    form{
+      display:none;
+      margin-top:6px;
+      gap:12px;
+      max-width:420px;
+    }
+    form.active{display:block}
+
+    label{display:block;font-size:13px;margin-bottom:6px;color:#111827}
+    input,select{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6eef8;
+      background: #fbfdff;
+      outline:none;
+      font-size:14px;
+    }
+    input:focus{box-shadow:0 6px 18px rgba(37,99,235,0.08);border-color:rgba(37,99,235,0.4)}
+
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .actions{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+    .btn{
+      background:var(--primary);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(37,99,235,0.08);
+    }
+    .btn.ghost{
+      background:transparent;color:var(--primary);border:1px solid rgba(37,99,235,0.12);box-shadow:none;font-weight:600;
+    }
+
+    .helper{font-size:13px;color:var(--muted)}
+    .error{color:var(--danger);font-size:13px;margin-top:6px}
+
+    .inline{
+      display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)
+    }
+    .show-toggle{
+      margin-left:8px;
+      background:transparent;border:none;color:var(--primary);
+      cursor:pointer;font-size:13px;padding:6px;border-radius:6px;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr;max-width:720px}
+      .panel{order:2}
+      .forms{order:1}
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main" aria-labelledby="title">
+    <section class="panel" aria-hidden="false">
+      <h1 id="title">Welcome back 👋</h1>
+      <p>Sign in to continue to your account, or create a new account if you're new here. Forms below include basic client-side validation and accessible labels.</p>
+      <p class="helper">Tip: Use <kbd>Tab</kbd> to move between fields and <kbd>Enter</kbd> to submit.</p>
+    </section>
+
+    <section class="forms" aria-label="Authentication forms">
+      <nav class="tabs" role="tablist" aria-label="Sign In and Sign Up">
+        <button class="tab active" role="tab" id="tab-signin" aria-controls="signin-form" aria-selected="true">Sign In</button>
+        <button class="tab" role="tab" id="tab-signup" aria-controls="signup-form" aria-selected="false">Sign Up</button>
+      </nav>
+
+      <!-- SIGN IN -->
+      <form id="signin-form" class="active" novalidate>
+        <div>
+          <label for="si-email">Email</label>
+          <input id="si-email" name="email" type="email" autocomplete="username" required placeholder="you@example.com" />
+        </div>
+
+        <div>
+          <label for="si-password">Password</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="si-password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••"/>
+            <button type="button" class="show-toggle" data-target="si-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="inline">
+            <input id="remember" type="checkbox" name="remember" />
+            <label for="remember" style="margin:0;font-size:13px;color:var(--muted)">Remember me</label>
+          </div>
+          <a href="#" class="helper" id="forgot">Forgot password?</a>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:8px;">
+          <button type="submit" class="btn">Sign In</button>
+          <button type="button" class="btn ghost" id="to-signup">Create account</button>
+        </div>
+
+        <p id="si-error" class="error" role="status" aria-live="polite" style="display:none;"></p>
+      </form>
+
+      <!-- SIGN UP -->
+      <form id="signup-form" novalidate>
+        <div class="row">
+          <div>
+            <label for="su-first">First name</label>
+            <input id="su-first" name="firstName" type="text" required placeholder="First" />
+          </div>
+          <div>
+            <label for="su-last">Last name</label>
+            <input id="su-last" name="lastName" type="text" required placeholder="Last" />
+          </div>
+        </div>
+
+        <div>
+          <label for="su-email">Email</label>
+          <input id="su-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+        </div>
+
+        <div>
+          <label for="su-password">Password</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="su-password" name="password" type="password" required minlength="6" placeholder="At least 6 characters" />
+            <button type="button" class="show-toggle" data-target="su-password" aria-label="Show password">Show</button>
+          </div>
+          <p class="helper" style="margin:6px 0 0 0">Use 6 or more characters for strong security.</p>
+        </div>
+
+        <div>
+          <label for="su-role">Role</label>
+          <select id="su-role" name="role" required>
+            <option value="">Choose a role</option>
+            <option>Student</option>
+            <option>Developer</option>
+            <option>Admin</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:8px;">
+          <button type="submit" class="btn">Create account</button>
+          <button type="button" class="btn ghost" id="to-signin">Already have an account</button>
+        </div>
+
+        <p id="su-error" class="error" role="status" aria-live="polite" style="display:none;"></p>
+      </form>
+    </section>
+  </main>
+
+  
+</body>
+</html>
