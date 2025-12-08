@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Canvas Example</title>
+</head>
+<body>
+
+<canvas id="myCanvas" width="400" height="300" style="border:1px solid #000000;">
+    Your browser does not support the HTML canvas tag.
+</canvas>
+
+<script>
+    // Get the canvas element
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // Draw a blue rectangle
+    ctx.fillStyle = "blue";
+    ctx.fillRect(10, 10, 150, 100);
+
+    // // Draw a red circle
+    // ctx.beginPath();
+    // ctx.arc(250, 150, 50, 0, Math.PI * 2);
+    // ctx.fillStyle = "red";
+    // ctx.fill();
+</script>
+
+</body>
+</html>
