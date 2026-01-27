@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>task manger</title>
+    <style>
+
+    </style>
+    
+</head>
+<body>
+    <form id="taskform">
+        <input type="text" id="inputText">
+        <button type="submit">Add Task</button>
+    </form>
+    <ul id="taskList">
+        <!-- this use for later -->
+
+    </ul>
+    <script>
+        const taskForm = document.getElementById('taskform');
+        const inputText = document.getElementById('inputText');
+        const tasklist = document.getElementById('taskList');
+
+
+        taskForm.addEventListener('submit', function(e){
+            e.preventDefault();
+
+            const inputdata = inputText.value.trim();
+            if(inputdata === ''){
+                alert("pls add task first");
+                return;
+            }
+            const li = document.createElement('li');
+            li.textContent = inputdata;
+
+            tasklist.appendChild(li);
+
+            
+            inputText.value = '';
+
+        })
+
+    </script>
+</body>
+</html>

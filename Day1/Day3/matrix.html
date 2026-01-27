@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Matrix Multiplication</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    td {
+      border: 1px solid black;
+      padding: 8px 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Matrix Multiplication (2×3 × 3×3)</h2>
+
+  <h3>Matrix A (2×3)</h3>
+  <div id="matrixA"></div>
+
+  <h3>Matrix B (3×3)</h3>
+  <div id="matrixB"></div>
+
+  <h3>Result Matrix (2×3)</h3>
+  <div id="result"></div>
+
+  <script>
+    // 1️⃣ Define Matrix A (2×3)
+    const matrixA = [
+      [1, 2, 3],
+      [4, 5, 6]
+    ];
+
+    // 2️⃣ Define Matrix B (3×3)
+    const matrixB = [
+      [7, 8, 9],
+      [10, 11, 12],
+      [13, 14, 15]
+    ];
+
+    // 3️⃣ Function to display a matrix as a table
+    function displayMatrix(matrix, elementId) {
+      let html = "<table>";
+      for (let i = 0; i < matrix.length; i++) {
+        html += "<tr>";
+        for (let j = 0; j < matrix[i].length; j++) {
+          html += "<td>" + matrix[i][j] + "</td>";
+        }
+        html += "</tr>";
+      }
+      html += "</table>";
+      document.getElementById(elementId).innerHTML = html;
+    }
+
+    // 4️⃣ Function to multiply matrices
+    function multiplyMatrices(a, b) {
+      const result = [];
+
+      for (let i = 0; i < a.length; i++) {
+        result[i] = [];
+        for (let j = 0; j < b[0].length; j++) {
+          let sum = 0;
+          for (let k = 0; k < a[0].length; k++) {
+            sum += a[i][k] * b[k][j];
+          }
+          result[i][j] = sum;
+        }
+      }
+      return result;
+    }
+
+    // 5️⃣ Display Matrix A and B
+    displayMatrix(matrixA, "matrixA");
+    displayMatrix(matrixB, "matrixB");
+
+    // 6️⃣ Multiply and display result
+    const resultMatrix = multiplyMatrices(matrixA, matrixB);
+    displayMatrix(resultMatrix, "result");
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Exam Website</title>
+
+    <style>
+        /* ====== GENERAL STYLE ====== */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* ====== NAVBAR ====== */
+        nav {
+            background-color: #333;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #00ffcc;
+        }
+
+        /* ====== CONTAINER ====== */
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        /* ====== FORM ====== */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        /* ====== TASK LIST ====== */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #eee;
+            padding: 10px;
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ====== RESPONSIVE DESIGN ====== */
+        @media (max-width: 600px) {
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .container {
+                width: 95%;
+            }
+            ul li{
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====== NAVBAR ====== -->
+    <nav>
+        <a href="#">Home</a>
+        <a href="#Register">Register</a>
+        <a href="#task">Tasks</a>
+    </nav>
+
+    <!-- ====== FORM SECTION ====== -->
+    <div class="container" id="Register">
+        <h2>Registration Form</h2>
+
+        <form id="myForm">
+            <input type="text" id="name" placeholder="Enter Name">
+            <span class="error" id="nameError"></span>
+
+            <input type="email" id="email" placeholder="Enter Email">
+            <span class="error" id="emailError"></span>
+
+            <input type="password" id="password" placeholder="Enter Password">
+            <span class="error" id="passwordError"></span>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- ====== TASK SECTION ====== -->
+    <div class="container" id="task">
+        <h2>Task Manager</h2>
+
+        <input type="text" id="taskInput" placeholder="Enter Task">
+        <button onclick="addTask()">Add Task</button>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <!-- ====== JAVASCRIPT ====== -->
+    <script>
+        // ====== FORM VALIDATION USING REGEX ======
+        document.getElementById("myForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            // Regular Expressions
+            let nameRegex = /^[A-Za-z ]{3,}$/;
+            let emailRegex = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            let passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
+
+            let valid = true;
+
+            // Name Validation
+            if (!nameRegex.test(name)) {
+                document.getElementById("nameError").innerText = "Enter at least 3 letters";
+                valid = false;
+            } else {
+                document.getElementById("nameError").innerText = "";
+            }
+
+            // Email Validation
+            if (!emailRegex.test(email)) {
+                document.getElementById("emailError").innerText = "Invalid email format";
+                valid = false;
+            } else {
+                document.getElementById("emailError").innerText = "";
+            }
+
+            // Password Validation
+            if (!passwordRegex.test(password)) {
+                document.getElementById("passwordError").innerText = "Password must be 6 chars with number";
+                valid = false;
+            } else {
+                document.getElementById("passwordError").innerText = "";
+            }
+
+            if (valid) {
+                alert("Form submitted successfully");
+                document.getElementById("myForm").reset();
+            }
+        });
+
+        // ====== DOM: ADD & REMOVE TASK ======
+        function addTask() {
+            let task = document.getElementById("taskInput").value;
+
+            if (task === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.innerHTML = task + 
+                "<button onclick='this.parentElement.remove()'>Remove</button>";
+
+            document.getElementById("taskList").appendChild(li);
+            document.getElementById("taskInput").value = "";
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, button, select {
+      padding: 8px;
+      margin: 5px 0;
+    }
+
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    li {
+      margin: 5px 0;
+      padding: 8px;
+      background: #f9f9f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .removeBtn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Task Manager</h1>
+
+    <form id="taskForm">
+      <input type="text" id="taskInput" placeholder="Enter a task" />
+      <button type="submit">Add Task</button>
+    </form>
+
+    <ul id="taskList"></ul>
+
+    <!-- Radio buttons -->
+    <div>
+      <label>
+        <input type="radio" name="sex" value="male" /> Male
+      </label>
+      <label>
+        <input type="radio" name="sex" value="female" /> Female
+      </label>
+    </div>
+
+    <!-- File input -->
+    <input type="file" accept="video/*" />
+
+    <!-- Select with optgroups -->
+    <select>
+      <optgroup label="Group 1">
+        <option value="et">ET</option>
+        <option value="ng">NG</option>
+      </optgroup>
+      <optgroup label="Group 2">
+        <option value="sd">SD</option>
+        <option value="tz">TZ</option>
+      </optgroup>
+    </select>
+
+    <!-- Datalist -->
+    <input list="browsers" placeholder="Choose a browser" />
+    <datalist id="browsers">
+      <option value="Edge">
+      <option value="Firefox">
+      <option value="Chrome">
+      <option value="Opera">
+      <option value="Safari">
+    </datalist>
+  </div>
+
+  <div>
+    <fieldset>
+
+      <legend>personali:</legend>
+      <label for="">Name</label>
+      <input type="text">
+      <label for=""> Password</label>
+      <input type="password">
+    </fieldset>
+  </div>
+
+<canvas id="myCanvas" width="300" height="400" style="border: 1px solid rgb(142, 179, 212);">
+
+</canvas>
+
+
+<figure>
+  <img src="Altaseb Chernet.jpg" width="800" alt=" DebreBerhan unversity ">
+  <figcaption>Fig1. - Ethiopia, DebreBerhan, DBU.</figcaption>
+</figure>
+
+<h2>FAQ</h2>
+<details>
+  <!-- Hidden content goes here -->
+   <summary style="font-size: large;">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Non, nihil. Maiores deserunt perspiciatis nobis. Facilis?</summary>
+   Lorem ipsum dolor sit amet, consectetur adipisicing elit. Numquam ipsa deleniti quaerat! Perspiciatis adipisci molestiae placeat recusandae nisi commodi ratione, dolorum animi accusamus, consectetur quod. Aliquam fugiat odit adipisci eos. Aliquid nostrum provident commodi beatae delectus quisquam error magnam! Modi doloremque impedit unde quo ut? Impedit officia a,<mark>Lorem ipsum dolor sit amet.</mark> praesentium animi quisquam eius corporis, ratione totam, rem magni quibusdam dolorum dolor iure porro suscipit enim. Perferendis aliquam eum unde provident, sapiente obcaecati alias architecto odio quae, excepturi eaque quidem.
+</details>
+
+
+  <script>
+
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = 'lightblue';
+    // ctx.fillRect(20, 20, 150, 100);
+
+    ctx.beginPath();
+    ctx.arc(100, 100, 40, 0, Math.PI * 2);
+    ctx.fill();
+
+    const taskForm = document.getElementById('taskForm');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+
+    taskForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const taskText = taskInput.value.trim();
+
+      if (taskText === '') {
+        alert('Add a task');
+        return;
+      }
+
+      const li = document.createElement('li');
+      li.textContent = taskText;
+
+      const removeBtn = document.createElement('button');
+      removeBtn.textContent = 'Remove';
+      removeBtn.className = 'removeBtn';
+
+      removeBtn.addEventListener('click', function () {
+        taskList.removeChild(li);
+      });
+
+      li.appendChild(removeBtn);
+      taskList.appendChild(li);
+
+      taskInput.value = '';
+    });
+  </script>
+</body>
+</html>

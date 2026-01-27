@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<h1>Welcome to the Task Manager</h1>
+<p>This is a simple task manager application.</p>
+<form id="taskForm">
+    <input type="text" id="taskInput">
+    <button type="submit">add task</button>
+</form>
+
+<h3>task list</h3>
+<ul id="tasklist">
+
+</ul>
+<script>
+    const taskForm = document.getElementById('taskForm');
+    const taskInput = document.getElementById('taskInput');
+    const tasklist = document.getElementById('tasklist');
+
+    taskForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const taskText =taskInput.value.trim();
+        if(taskText === ''){
+            alert("pls enter task");
+            return;
+        }
+        const li = document.createElement('li');
+        li.textContent = taskText
+
+        const removebtn = document.createElement('button');
+        removebtn.textContent = 'remove';
+
+        removebtn.addEventListener('click', function(){
+            tasklist.removeChild(li);
+        })
+
+
+        li.appendChild(removebtn);
+        tasklist.appendChild(li);
+
+        taskInput.value = "";
+    });
+
+</script>
+    
+</body>
+</html>

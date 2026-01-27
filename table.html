@@ -41,3 +41,73 @@
 </body>
 
 </html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styled Table</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        table {
+            border-collapse: collapse; /* Remove double borders */
+            width: 80%;
+            margin: auto;
+            text-align: left;
+        }
+
+        caption {
+            caption-side: top;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        th, td {
+            border: 1px solid #333; /* Modern thin border */
+            padding: 8px 12px;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa; /* Zebra stripes */
+        }
+
+        tr:hover {
+            background-color: #f1f7ff; /* Highlight row on hover */
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <caption>Simple Table</caption>
+        <tr>
+            <th colspan="2">Name</th>
+            <th colspan="2">Address</th>
+        </tr>
+        <tr>
+            <th>Fname</th>
+            <th>Lname</th>
+            <th>Phone</th>
+            <th>Location</th>
+        </tr>
+        <tr>
+            <td>Altaseb</td>
+            <td>Chernet</td>
+            <td>21</td>
+            <td>Debre Berhan</td>
+        </tr>
+        <tr>
+            <td>Abush</td>
+            <td>Aknachew</td>
+            <td>31</td>
+            <td>Addis Ababa</td>
+        </tr>
+    </table>
+</body>
+</html>

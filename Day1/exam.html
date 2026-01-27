@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Exam</title>
+
+<style>
+/* ===== BASIC STYLE ===== */
+body{
+    font-family:Arial;
+    margin:0;
+    background:#f2f2f2;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    background:#222;
+    padding:15px;
+    text-align:center;
+}
+nav a{
+    color:white;
+    margin:15px;
+    text-decoration:none;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+    width:80%;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:5px;
+}
+
+/* ===== FORM ===== */
+label{ font-weight:bold; }
+input, select, textarea{
+    width:100%;
+    padding:10px;
+    margin:6px 0;
+}
+button{
+    padding:8px;
+    background:#222;
+    color:white;
+    border:none;
+}
+.error{
+    color:red;
+    font-size:13px;
+}
+
+/* ===== TASK LIST ===== */
+ul{ list-style:none; padding:0; }
+li{
+    background:#ddd;
+    margin:5px 0;
+    padding:10px;
+    display:flex;
+    justify-content:space-between;
+}
+.remo{ background:red; color:white; }
+
+/* ===== TABLE ===== */
+table,th,td{
+    border:1px solid black;
+    border-collapse:collapse;
+    padding:8px;
+    text-align:center;
+}
+
+
+/* ================= MEDIA QUERIES ================= */
+
+/* Tablets */
+@media (max-width: 1024px){
+    .container{
+        width: 90%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px){
+    nav a{
+        display: block;
+        margin: 10px 0;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px){
+    body{
+        font-size: 14px;
+    }
+    button{
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Form</a>
+    <a href="#">Task</a>
+    <a href="#">Graphics</a>
+</nav>
+
+<!-- ===== FORM WITH REGEX VALIDATION ===== -->
+<div class="container">
+<h2>Student Registration Form</h2>
+
+<form id="myForm">
+
+<label>Name</label>
+<input type="text" id="name">
+<span class="error" id="nameErr"></span>
+
+<label>Age</label>
+<input type="number" id="age">
+<span class="error" id="ageErr"></span>
+
+<label>Sex</label>
+<input type="radio" name="sex" value="male">male
+<input type="radio" name="sex" value="female">female
+<span class="error" id="sexErr"></span>
+
+<label>Phone</label>
+<input type="text" id="phone">
+<span class="error" id="phoneErr"></span>
+
+<label>Address</label>
+<textarea id="address"></textarea>
+<span class="error" id="addErr"></span>
+
+<label>Academic Year</label>
+<input type="month" id="year">
+<span class="error" id="yearErr"></span>
+
+<label>Date</label>
+<input type="date" id="date">
+<span class="error" id="dateErr"></span>
+
+<button type="submit">Submit</button>
+</form>
+</div>
+
+<!-- ===== DOM ADD / REMOVE TASK ===== -->
+<div class="container">
+<h2>Task Manager</h2>
+
+<form id="task">
+    <input type="text" id="inputT" placeholder="Enter task">
+    <button>Add</button>
+</form>
+
+<ul id="taskl"></ul>
+</div>
+
+<!-- ================= TABLE (FROM IMAGE) ================= -->
+<div class="container">
+<h2>Specification Table with Hours and Marks</h2>
+
+<table>
+<tr>
+    <th rowspan="2">Unit No.</th>
+    <th rowspan="2">Unit Title</th>
+    <th rowspan="2">Teaching Hours</th>
+    <th colspan="4">Distribution of Theory Marks</th>
+</tr>
+<tr>
+    <th>R Level</th>
+    <th>U Level</th>
+    <th>A Level</th>
+    <th>Total</th>
+</tr>
+<tr>
+    <td>I</td>
+    <td>Introduction to Internet Technology</td>
+    <td>2</td>
+    <td>0</td>
+    <td>4</td>
+    <td>0</td>
+    <td>4</td>
+</tr>
+<tr>
+    <td>II</td>
+    <td>Basics of HTML & CSS</td>
+    <td>6</td>
+    <td>0</td>
+    <td>2</td>
+    <td>6</td>
+    <td>8</td>
+</tr>
+<tr>
+    <td colspan="2"><b>Total</b></td>
+    <td>42</td>
+    <td>18</td>
+    <td>26</td>
+    <td>26</td>
+    <td>70</td>
+</tr>
+</table>
+</div>
+
+<!-- ===== CANVAS ===== -->
+<div class="container">
+<h2>Canvas</h2>
+<canvas id="can" width="300" height="200" style="border:1px solid black;"></canvas>
+</div>
+
+<!-- ===== SVG (ANIMATED) ===== -->
+<div class="container">
+<h2>Animated SVG</h2>
+
+<svg width="300" height="150">
+    <circle cx="30" cy="75" r="20" fill="green">
+        <animate attributeName="cx"
+                 from="30" to="270"
+                 dur="2s"
+                 repeatCount="indefinite"/>
+    </circle>
+</svg>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+/* ========== FORM VALIDATION USING REGEX ========== */
+myForm.addEventListener("submit",(e)=>{
+    e.preventDefault(); // stop page refresh
+
+    // get values from inputs
+    const n = name.value;
+    const a = age.value;
+    const p = phone.value;
+    const d = date.value;
+
+    // regular expressions
+    const nameRegex = /^[A-Za-z ]{3,}$/; // only letters, min 3
+    const phoneRegex = /^[0-9]{10}$/;    // exactly 10 digits
+
+    // name validation
+    nameErr.innerText = nameRegex.test(n) ? "" : "Minimum 3 letters";
+
+    // age validation
+    ageErr.innerText = (a >= 18 && a <= 60) ? "" : "Age 18 to 60 only";
+
+    // phone validation
+    phoneErr.innerText = phoneRegex.test(p) ? "" : "10 digit number";
+
+    // date validation
+    dateErr.innerText = d ? "" : "Select date";
+
+    
+});
+
+/* ===== DOM ADD & REMOVE TASK ===== */
+const task = document.getElementById("task");
+const inputT = document.getElementById("inputT");
+const taskl = document.getElementById("taskl");
+
+task.addEventListener("submit",(e)=>{
+    e.preventDefault();
+
+    const tasktext = inputT.value.trim();
+    if(tasktext===""){
+        alert("add task first");
+        return;
+    }
+
+    const li = document.createElement("li");
+    li.textContent = tasktext;
+
+    const rebtn = document.createElement("button");
+    rebtn.textContent = "remove";
+    rebtn.className = "remo";
+
+    rebtn.addEventListener("click",()=>{
+        taskl.removeChild(li);
+    });
+
+    li.appendChild(rebtn);
+    taskl.appendChild(li);
+    inputT.value = "";
+});
+
+/* ===== CANVAS ===== */
+const c = document.getElementById("can");
+const ctx = c.getContext("2d");
+
+ctx.fillStyle="red";
+ctx.fillRect(20,20,100,60);
+
+ctx.beginPath();
+ctx.arc(200,100,30,0,Math.PI*2);
+ctx.fillStyle="blue";
+ctx.fill();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation</title>
+  <style>
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+    input {
+      display: block;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<form onsubmit="return validateForm()">
+
+  <label>
+    Name:
+    <input type="text" id="name">
+    <span class="error" id="nameError"></span>
+  </label>
+
+  <br>
+
+  <label>
+    Email:
+    <input type="text" id="email">
+    <span class="error" id="emailError"></span>
+  </label>
+
+  <br>
+
+  <label>
+    Password:
+    <input type="password" id="password">
+    <span class="error" id="passwordError"></span>
+  </label>
+
+  <br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<script src="form.js"></script>
+</body>
+</html>

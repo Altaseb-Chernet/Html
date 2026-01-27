@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Task Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li {
+            margin: 5px 0;
+            padding: 8px;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .remove-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Task Manager</h2>
+
+<form id="taskForm">
+    <input type="text" id="taskInput" placeholder="Enter a task">
+    <button type="submit">Add Task</button>
+</form>
+
+<ul id="taskList">
+    <!-- Tasks will appear here -->
+</ul>
+
+<script>
+    const taskForm = document.getElementById('taskForm');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+
+    // Handle form submission
+    taskForm.addEventListener('submit', function(e) {
+        e.preventDefault(); // Prevent page reload
+
+        const taskText = taskInput.value.trim();
+
+        // Form validation: check if input is empty
+        if (taskText === "") {
+            alert("Please enter a task!");
+            return;
+        }
+
+        // Create new task item
+        const li = document.createElement('li');
+        li.textContent = taskText;
+
+        // Create remove button
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = "Remove";
+        removeBtn.className = "remove-btn";
+        removeBtn.addEventListener('click', function() {
+            taskList.removeChild(li);
+        });
+
+        li.appendChild(removeBtn);
+        taskList.appendChild(li);
+
+        // Clear input
+        taskInput.value = "";
+    });
+</script>
+
+</body>
+</html>

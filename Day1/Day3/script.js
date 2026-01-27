@@ -6,3 +6,4 @@ function hi(){
     confirm("are you sure you want to proceed?");
 }
 
+console.log("");
